@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+
+    <meta name="google-site-verification=78TEGDDx1RF5RdvFhC3_QxeuHqhysB_To4Yja6keo_c">
+    <!-- other head tags -->
+
+    
+    <!--Page Title-->
+    <title>TAESAN</title>
+    
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="Engineering Lab, Control Systems, Robotics, UAV, Embedded Systems">
+    <meta name="description" content="Engineering Lab — Research, Experiments & Prototypes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+    
+    <!--Favicon-->
+    <link rel="shortcut icon" href="images/TAESAN.ico" title="TAESAN"/>
+    
+    <!-- Main CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Namari Color CSS -->
+    <link rel="stylesheet" href="css/namari-color.css">
+    
+    <!--Icon Fonts - Font Awesome Icons-->
+    <link rel="stylesheet" href="css/all.min.css">
+    
+    <!-- Animate CSS-->
+    <link href="css/animate.css" rel="stylesheet" type="text/css">
+    
+    <!--Google Webfonts-->
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    
+    <!--Swarm simulation-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+    <script src="gallery/sketch02.js"></script>
+
+    <!-- Custom Style for Simulation Grid & Banner Background -->
+    <style>
+        /* Banner Simulation Background */
+        #banner { 
+            position: relative;
+            overflow: hidden; /* Ensure canvas doesn't spill out */
+            background-color: #111; /* Fallback background color */
+        }
+
+        #flock-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Place behind banner content */
+            pointer-events: auto; /* Allow interaction if desired */
+        }
+        
+        /* Ensure banner content is above the simulation */
+        #header, #Taesan_Kim-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .sim-item { margin-bottom: 30px; }
+        .sim-item a {
+            display: block;
+            text-align: center;
+            position: relative;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .sim-item img {
+            display: block;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .sim-item a:hover img {
+            transform: scale(1.08);
+        }
+        .sim-item a:hover .client-overlay {
+            opacity: 1;
+        }
+        .sim-item .client-overlay {
+            background: rgba(0, 0, 0, 0.75);
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            opacity: 0;
+            transition: all 0.3s ease-out;
+        }
+        .sim-item .client-overlay span {
+            position: absolute;
+            top: 40%; left: 0;
+            width: 100%; text-align: center;
+            display: inline-block;
+            font-size: 20px;
+            padding: 0 10px;
+            letter-spacing: 1px;
+        }
+        .sim-item .client-overlay p {
+            position: absolute;
+            top: 58%; left: 0;
+            width: 100%; text-align: center;
+            font-size: 13px;
+            font-weight: 300;
+            color: #e1e1e1;
+            text-transform: none;
+            padding: 0 15px;
+        }
+
+        /* Reliable profile-page navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #scrollUp,
+        #profile-scroll-top {
+            cursor: pointer !important;
+            z-index: 99999 !important;
+        }
+
+
+
+
+        /*banner profile layout*/
+        .banner-profile {
+            max-width: 1100px;
+            margin: 0 auto;
+            margin-top: 80px;
+            padding: 0 0px;
+            text-align: center;
+        }
+        .banner-layout {
+            display: flex;
+            align-items: stretch;
+            gap: 22px;
+            margin-top: 24px;
+        }
+        .banner-grid {
+            flex: 1 1 auto;
+            min-width: 0;
+            padding: 40px 40px;
+            background: #fff;
+            border-radius: 6px;
+            color: #000000;
+            line-height: 1.7;
+            box-sizing: border-box;
+        }
+        .banner-grid h1 {
+            margin: 0 0 0px;
+            color: #000000;
+            text-align: center;
+        }
+        .banner-grid h2 {
+            margin: 0 0 24px;
+            color: #000000;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.45;
+        }
+        .banner-block p {
+            margin: 0;
+            font-size: 15px;
+            color: #000000;
+        }
+        .banner-block .profile-links { margin-top: 16px; }
+        .profile-photo-placeholder {
+            flex: 0 0 240px;
+            width: 240px;
+            min-width: 0;
+            align-self: stretch;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 2px dashed rgba(255,255,255,0.75);
+            border-radius: 6px;
+            background: rgba(0,0,0,0.22);
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            font-size: 14px;
+        }
+        .profile-links { font-size: 15px; }
+        .profile-links a,
+        .profile-links button {
+            display: inline-block;
+            margin: 0 3px;
+            color: #222;
+            white-space: nowrap;
+        }
+        .profile-links a { text-decoration: underline; }
+        .profile-links button {
+            appearance: none;
+            background: none;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .profile-links a:hover,
+        .profile-links button:hover,
+        .profile-links button:focus { opacity: 0.7; }
+        .profile-links i { margin-right: 5px; }
+        #landing-footer #copyright {
+            width: 100%;
+            float: none;
+            margin: 0;
+            text-align: center;
+        }
+        @media (max-width: 800px) {
+            .banner-profile { padding: 0 16px; }
+            .banner-layout { gap: 14px; }
+            .banner-grid { padding: 24px 20px; }
+            .profile-photo-placeholder { flex-basis: 180px; width: 180px; }
+            .banner-grid h2 { font-size: 17px; }
+            .profile-links a, .profile-links button { margin: 4px 3px; }
+        }
+        @media (max-width: 520px) {
+            .banner-layout { gap: 10px; }
+            .banner-grid { padding: 20px 14px; }
+            .profile-photo-placeholder { flex-basis: 105px; width: 105px; padding: 6px; font-size: 12px; }
+            .banner-grid h1 { font-size: 27px; }
+            .banner-grid h2 { font-size: 14px; margin-bottom: 18px; }
+            .banner-block p, .profile-links { font-size: 13px; }
+        }
+        /* Keep header text/icons black, including hover and active states */
+        #header #nav-main a,
+        #header #nav-mobile a,
+        #header .social-icons a,
+        #header #nav-main a:hover,
+        #header #nav-mobile a:hover,
+        #header .social-icons a:hover,
+        #header #nav-main a.active,
+        #header #nav-main a.current,
+        #header #nav-mobile a.active,
+        #header #nav-mobile a.current {
+            color: #111 !important;
+        }
+        #header #nav-main a,
+        #header #nav-mobile a {
+            font-weight: 600;
+        }
+
+
+
+
+
+        /* Unified layout for profile sections */
+        html { scroll-behavior: auto; }
+        #content { width: 100%; }
+        .profile-section {
+            width: min(calc(100% - 48px), 1100px);
+            margin: 0 auto; padding: 34px 0 28px; box-sizing: border-box;
+            border-bottom: 1px solid #e8e8e8; scroll-margin-top: 100px;
+        }
+        .profile-section .section-title {
+            margin: 0 0 22px; padding: 0; color: #222; font-size: 22px;
+            line-height: 1.3; font-weight: 600; text-align: left; letter-spacing: 0;
+        }
+        .profile-entry, .timeline-entry {
+            display: grid; grid-template-columns: 220px minmax(0, 1fr);
+            gap: 26px; align-items: start; margin: 0 0 26px;
+        }
+        .entry-media { width: 100%; height: 145px; overflow: hidden; border-radius: 4px; background: #eee; }
+        .entry-media img { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .entry-content { min-width: 0; }
+        .entry-content h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.45; font-weight: 600; color: #222; }
+        .entry-content p { margin: 0 0 9px; font-size: 14px; line-height: 1.75; color: #444; }
+        .entry-meta { color: #777 !important; font-size: 13px !important; }
+        .timeline-entry { padding: 0 0 20px; margin-bottom: 20px; border-bottom: 1px solid #eee; }
+        .timeline-entry:last-child { border-bottom: 0; margin-bottom: 0; }
+        .entry-date { font-size: 13px; font-weight: 600; color: #666; line-height: 1.6; }
+        #header #nav-main a.is-current, #header #nav-mobile a.is-current { color: #111 !important; border-bottom: 2px solid #111; }
+        @media (max-width: 700px) {
+            .profile-section { width: calc(100% - 32px); padding: 28px 0 22px; scroll-margin-top: 84px; }
+            .profile-section .section-title { font-size: 20px; margin-bottom: 17px; }
+            .profile-entry { grid-template-columns: 115px minmax(0, 1fr); gap: 14px; }
+            .timeline-entry { grid-template-columns: 1fr; gap: 5px; }
+            .entry-media { height: 100px; }
+            .entry-content h3 { font-size: 15px; }
+            .entry-content p { font-size: 13px; }
+        }
+
+        
+
+    </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+    <div id="status" class="la-ball-triangle-path">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</div>
+<!--End of Preloader-->
+
+<div class="page-border" data-wow-duration="0.7s" data-wow-delay="0.2s">
+    <div class="top-border wow fadeInDown animated" style="visibility: visible; animation-name: fadeInDown;"></div>
+    <div class="right-border wow fadeInRight animated" style="visibility: visible; animation-name: fadeInRight;"></div>
+    <div class="bottom-border wow fadeInUp animated" style="visibility: visible; animation-name: fadeInUp;"></div>
+    <div class="left-border wow fadeInLeft animated" style="visibility: visible; animation-name: fadeInLeft;"></div>
+</div>
+
+<div id="wrapper">
+
+    <!-- Removed data-enllax-ratio and replaced background image logic with flock-container -->
+    <header id="banner" class="scrollto clearfix">
+        
+        <!-- Simulation Background Container -->
+        <div id="flock-container"></div>
+
+        <div id="header" class="nav-collapse">
+            <div class="row clearfix">
+                <div class="col-1">
+
+                    <!--Logo-->
+                    <div id="logo">
+                        <a href="index.html"><img src="images/logo.png" id="banner-logo" alt="TAESAN" /></a>
+                        <a href="index.html"><img src="images/logo.png" id="navigation-logo" alt="TAESAN" /></a>
+                    </div>
+                    <!--End of Logo-->
+
+                <aside>
+                    <ul class="social-icons">
+                        <li>
+                            <a target="_blank" rel="noopener noreferrer" title="LinkedIn" href="https://www.linkedin.com/feed/">
+                                <i class="fab fa-linkedin fa-1x"></i><span>LinkedIn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" rel="noopener noreferrer" title="Google Scholar" href="https://scholar.google.com/">
+                                <i class="fas fa-graduation-cap fa-1x"></i><span>Google Scholar</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" rel="noopener noreferrer" title="GitHub" href="https://github.com/Taesan-Kim/">
+                                <i class="fab fa-github fa-1x"></i><span>GitHub</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" rel="noopener noreferrer" title="Blog" href="https://taesan5435.tistory.com/">
+                                <i class="fab fa-blogger fa-1x"></i><span>Blog</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                </aside>
+
+                    <!--Main Navigation-->
+                <nav id="nav-main">
+                    <ul>
+                        <li><a href="#Publications">Publications</a></li>
+                        <li><a href="#Experience">Experience</a></li>
+                        <li><a href="#Honors">Honors</a></li>
+                    </ul>
+                </nav>
+<!-- 
+                    <div id="nav-trigger"><span></span></div>
+                    <nav id="nav-mobile"></nav> -->
+                </div>
+            </div>
+        </div>
+
+        <!--Banner Content-->
+        <div id="Taesan_Kim-content" class="row clearfix">
+
+            <div class="banner-profile">
+
+                <div class="banner-layout">
+
+                    <!-- Replace this placeholder with an img element when the profile photo is ready. -->
+                    <div class="profile-photo-placeholder" aria-label="Profile photo placeholder">
+                        I'm also really sorry I can't show off my good looks. Just wait for it, bro.
+                    </div>
+
+                    <div class="banner-grid">
+                        <h1 style="text-align: center;">Taesan Kim</h1>
+                        <h2>Undergraduate Researcher | Target Tracking and Guidance | Autonomous Systems</h2>
+                        <div class="banner-block" id="About">
+                            <p>
+                                I am an undergraduate student in Mechanical Control Engineering at HGU.
+                                My research interests include autonomous systems, target tracking, guidance and control,
+                                and hardware-software co-design.
+                            </p>
+                            <p class="profile-links" style="margin-top:16px;">
+                                <a href="Taesan_Kim_CV_제출용.pdf?v=20260922" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf"></i> CV</a>
+                                <span aria-hidden="true"> · </span>
+                                <button type="button" id="copy-email" aria-label="Copy email address to clipboard"><i class="fas fa-envelope"></i> Email</button>
+                                <span aria-hidden="true"> · </span>
+                                <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                                <span aria-hidden="true"> · </span>
+                                <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+                                <span aria-hidden="true"> · </span>
+                                <a href="https://github.com/Taesan-Kim/" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                                <span aria-hidden="true"> · </span>
+                                <a href="https://taesan5435.tistory.com/" target="_blank" rel="noopener noreferrer"><i class="fab fa-blogger"></i> Blog</a>
+                            </p>
+                        </div>
+                    </div>
+
+                </div><!--End of banner-layout-->
+
+            </div>
+
+        </div><!--End of Row-->
+    </header>
+
+   <!-- Main Content Area -->
+<main id="content">
+
+    <section id="Publications" class="profile-section scrollto clearfix">
+        <h2 class="section-title">Publications</h2>
+        <article class="profile-entry media-entry">
+            <div class="entry-media"><img src="https://i.pinimg.com/736x/c5/90/85/c59085e03194e4188765f8a55dd324d7.jpg" alt="Electronics research equipment"></div>
+            <div class="entry-content">
+                <h3>Research in Progress</h3>
+                <p>Which cat is good at number?</p>
+                <p class="entry-meta">Yaong~</p>
+            </div>
+        </article>
+    </section>
+
+    <section id="Experience" class="profile-section scrollto clearfix">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline-entry">
+            <div class="entry-date">Mar. 2024 – Dec. 2024</div>
+            <div class="entry-content"><h3>HGU — Undergraduate Teaching Assistant</h3><p>Calculus 3 &amp; Calculus 2 TA (Fall 2024): Conducted recitation sessions and graded examinations for advanced engineering calculus students. Calculus 2 TA (Spring 2024): Led weekly problem-solving tutorials and supported freshmen.</p></div>
+        </div>
+        <div class="timeline-entry">
+            <div class="entry-date">Mar. 2024 – Jun. 2024</div>
+            <div class="entry-content"><h3>HGU — Student Team Leader</h3><p>Served as a team leader for a student community group guided by Prof. Sang-San Lee. Built a collaborative team culture, organized campus activities, and led initiatives to foster student connections.</p></div>
+        </div>
+        <div class="timeline-entry">
+            <div class="entry-date">Apr. 2025 – Oct. 2026</div>
+            <div class="entry-content"><h3>ROKA — Active Duty Service</h3><p>Fulfilling mandatory military service; developing disciplined leadership, operational management, and execution capabilities.</p></div>
+        </div>
+    </section>
+
+    <section id="Honors" class="profile-section scrollto clearfix">
+        <h2 class="section-title">Honors</h2>
+        <div class="timeline-entry"><div class="entry-date">2023</div><div class="entry-content"><h3>1st Place Gold Medal</h3><p>Undergraduate Software Engineering Competition, Handong Global University.</p></div></div>
+        <div class="timeline-entry"><div class="entry-date">Sep. 2023 – Dec. 2024</div><div class="entry-content"><h3>Taesung Academic Fellowship</h3><p>Recipient for four semesters.</p></div></div>
+        <div class="timeline-entry"><div class="entry-date">Sep. 2023 – Dec. 2024</div><div class="entry-content"><h3>University Academic Excellence Scholarship</h3><p>Recipient for four semesters.</p></div></div>
+    </section>
+
+    <!-- Engineering Lab Section -->
+    <!-- <section id="Engineering-Lab" class="scrollto clearfix">
+        <div class="row clearfix">
+            <div class="col-1">
+                <div class="section-heading text-center">
+                    <h3>Engineering Lab</h3>
+                    <h2 class="section-title">Research & Experiments</h2>
+                    <p class="section-subtitle">
+                        A collection of engineering experiments, computational models, and control systems exploring the connection between mathematical theory and physical systems.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row clearfix no-padding-top">
+            
+            <div class="col-3 sim-item wow fadeInUp" data-wow-delay="0.1s">
+                <a href="simulations/swarm.html">
+                    <img src="https://i.pinimg.com/736x/1a/cc/52/1acc52793418ac8bd7098958ae834869.jpg" alt="Swarm Control"/>
+                    <div class="client-overlay">
+                        <span>Swarm Control</span>
+                        <p>Multi-agent coordination & formation</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-3 sim-item wow fadeInUp" data-wow-delay="0.2s">
+                <a href="simulations/pendulum.html">
+                    <img src="https://i.pinimg.com/736x/96/8e/fe/968efec514a13c4debc3609132409008.jpg" alt="Inverted Pendulum"/>
+                    <div class="client-overlay">
+                        <span>Inverted Pendulum</span>
+                        <p>Optimal & feedback control</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-3 sim-item wow fadeInUp" data-wow-delay="0.3s">
+                <a href="simulations/particle-filter.html">
+                    <img src="https://i.pinimg.com/736x/8b/a2/7b/8ba27bb846f30c32d520f9527108f359.jpg" alt="Particle Filter"/>
+                    <div class="client-overlay">
+                        <span>Particle Filter</span>
+                        <p>Nonlinear estimation & target tracking</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-3 sim-item wow fadeInUp" data-wow-delay="0.4s">
+                <a href="simulations/path-planning.html">
+                    <img src="https://i.pinimg.com/736x/8f/48/83/8f4883fcf5d31f4ed1dcdc99814fa8a7.jpg" alt="Path Planning"/>
+                    <div class="client-overlay">
+                        <span>Path Planning</span>
+                        <p>Motion planning & obstacle avoidance</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-3 sim-item wow fadeInUp" data-wow-delay="0.5s">
+                <a href="simulations/attitude-control.html">
+                    <img src="https://i.pinimg.com/736x/46/c3/51/46c35124fcc36a531bb7e5be82071ab2.jpg" alt="Attitude Control"/>
+                    <div class="client-overlay">
+                        <span>Attitude Control</span>
+                        <p>Quadcopter dynamics & stabilization</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-3 sim-item wow fadeInUp" data-wow-delay="0.6s">
+                <a href="simulations/kalman.html">
+                    <img src="https://i.pinimg.com/736x/b5/91/fd/b591fd7f9e1184733005ff7c6b9b60f5.jpg" alt="Kalman Filter"/>
+                    <div class="client-overlay">
+                        <span>Kalman Filter</span>
+                        <p>Sensor fusion & state estimation</p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </section> -->
+    <!-- End of Engineering Lab -->
+
+    </main>
+
+    <!--Footer-->
+    <footer id="landing-footer" class="clearfix">
+        <div class="row clearfix">
+            <p id="copyright" class="col-3">Designed by TaesanKim</p>
+        </div>
+    </footer>
+    <!--End of Footer-->
+
+</div>
+
+<!-- Include JavaScript resources -->
+<script src="js/jquery.1.8.3.min.js"></script>
+<script src="js/wow.min.js"></script>
+<script src="js/featherlight.min.js"></script>
+<script src="js/featherlight.gallery.min.js"></script>
+<script src="js/jquery.enllax.min.js"></script>
+<script src="js/jquery.scrollUp.min.js"></script>
+<script src="js/jquery.easing.min.js"></script>
+<script src="js/jquery.stickyNavbar.min.js"></script>
+<script src="js/jquery.waypoints.min.js"></script>
+<script src="js/images-loaded.min.js"></script>
+<script src="js/lightbox.min.js"></script>
+<script src="js/site.js"></script>
+
+<script>
+(function () {
+    "use strict";
+
+    // Keep navigation state synchronized with the section actually in view.
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('#nav-main a[href^="#"], #nav-mobile a[href^="#"]'));
+    var profileSections = Array.prototype.slice.call(document.querySelectorAll('#content .profile-section'));
+    function setActiveSection(id) {
+        navLinks.forEach(function (link) {
+            var active = link.getAttribute("href") === "#" + id;
+            link.classList.toggle("is-current", active);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        });
+    }
+    document.addEventListener("click", function (event) {
+        var link = event.target.closest ? event.target.closest('#nav-main a[href^="#"], #nav-mobile a[href^="#"]') : null;
+        if (!link) return;
+        var id = link.getAttribute("href").slice(1), target = document.getElementById(id);
+        if (!target) return;
+        event.preventDefault(); event.stopPropagation(); setActiveSection(id);
+        var header = document.getElementById("header");
+        var offset = header ? header.getBoundingClientRect().height : 0;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - offset - 12;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        if (history.replaceState) history.replaceState(null, "", "profile.html#" + id);
+    }, true);
+    if ("IntersectionObserver" in window) {
+        var sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) { if (entry.isIntersecting) setActiveSection(entry.target.id); });
+        }, { rootMargin: "-22% 0px -62% 0px", threshold: 0 });
+        profileSections.forEach(function (section) { sectionObserver.observe(section); });
+    }
+
+    function scrollToTarget(target) {
+        if (!target) return;
+
+        var header = document.getElementById("header");
+        var headerOffset = header ? header.offsetHeight : 0;
+        var rect = target.getBoundingClientRect();
+        var targetY = rect.top + window.pageYOffset - headerOffset - 10;
+
+        window.scrollTo({
+            top: Math.max(0, targetY),
+            behavior: "smooth"
+        });
+
+        // Keep the URL on profile.html and update only the hash.
+        if (history.replaceState) {
+            history.replaceState(null, "", "profile.html#" + target.id);
+        }
+    }
+
+    function goProfileTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        if (history.replaceState) {
+            history.replaceState(null, "", "profile.html");
+        }
+    }
+
+    // Event delegation is intentional: the theme creates/clones the mobile
+    // navigation dynamically, so direct listeners can disappear after resize.
+    document.addEventListener("click", function (event) {
+        var link = event.target.closest
+            ? event.target.closest("a[data-profile-nav]")
+            : null;
+
+        if (!link) return;
+
+        var action = link.getAttribute("data-profile-nav");
+
+        // Always handle these links ourselves on the profile page.
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (action === "home") {
+            goProfileTop();
+        } else if (action === "projects") {
+            scrollToTarget(document.getElementById("Engineering-Lab"));
+        }
+    }, true);
+
+    // The scrollUp plugin normally creates #scrollUp. This delegated handler
+    // makes its arrow reliable even if another plugin handler interferes.
+    document.addEventListener("click", function (event) {
+        var target = event.target.closest
+            ? event.target.closest("#scrollUp, #profile-scroll-top")
+            : null;
+
+        if (!target) return;
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        if (history.replaceState) {
+            history.replaceState(null, "", "profile.html");
+        }
+    }, true);
+
+    // If the page is loaded directly as profile.html#Engineering-Lab,
+    // perform the scroll after the layout/plugins have finished initializing.
+    window.addEventListener("load", function () {
+        var hash = window.location.hash;
+
+        if (hash === "#Engineering-Lab") {
+            setTimeout(function () {
+                scrollToTarget(document.getElementById("Engineering-Lab"));
+            }, 100);
+        } else if (hash === "#Taesan_Kim-content") {
+            setTimeout(function () {
+                goProfileTop();
+            }, 100);
+        }
+    });
+})();
+</script>
+
+
+</body>
+</html>

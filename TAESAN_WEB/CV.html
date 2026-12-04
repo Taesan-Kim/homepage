@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Curriculum Vitae - Taesan Levin Kim</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            @bottom-right {
+                content: "Page " counter(page) " of " counter(pages);
+                font-family: 'Times New Roman', serif;
+                font-size: 9pt;
+                color: #555;
+            }
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 10.5pt;
+            line-height: 1.4;
+            color: #111;
+            margin: 0;
+            padding: 0;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 24pt;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .contact-info {
+            font-size: 10pt;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .contact-info a {
+            color: #111;
+            text-decoration: none;
+        }
+
+        .section-title {
+            font-size: 13pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #111;
+            margin-top: 22px;
+            margin-bottom: 10px;
+            padding-bottom: 2px;
+            page-break-after: avoid;
+        }
+
+        .entry {
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+
+        .entry-header {
+            display: table;
+            width: 100%;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .entry-title {
+            display: table-cell;
+            text-align: left;
+        }
+
+        .entry-date {
+            display: table-cell;
+            text-align: right;
+            font-weight: normal;
+            font-style: italic;
+        }
+
+        .entry-subtitle {
+            font-style: italic;
+            margin-bottom: 4px;
+        }
+
+        ul {
+            margin: 0 0 8px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 3px;
+            text-align: justify;
+        }
+
+        .skills-table {
+            display: table;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .skills-row {
+            display: table-row;
+        }
+
+        .skills-label {
+            display: table-cell;
+            font-weight: bold;
+            width: 25%;
+            padding-bottom: 5px;
+        }
+
+        .skills-value {
+            display: table-cell;
+            width: 75%;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Taesan Levin Kim</h1>
+        <div class="contact-info">
+            Pohang, Gyeongbuk, South Korea &bull; contact@taesankim.com &bull; +82-10-XXXX-XXXX
+        </div>
+        <div class="contact-info">
+            Portfolio: <a href="https://taesankim.netlify.app">taesankim.netlify.app</a> &bull; GitHub: <a href="https://github.com/taesankim">github.com/taesankim</a>
+        </div>
+    </div>
+
+    <div class="section-title">Education</div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Handong Global University</div>
+            <div class="entry-date">Mar. 2023 – Present</div>
+        </div>
+        <div class="entry-subtitle">Bachelor of Science in Mechanical and Control Engineering (Leave of Absence for Military Service)</div>
+        <ul>
+            <li><strong>Academic Standing:</strong> Cumulative GPA: 4.3 / 4.5 (Ranked 1st / Academic Top Scholar for consecutive semesters)</li>
+            <li><strong>Key Coursework (All A+):</strong> Automatic Control, Linear Systems, Engineering Mathematics, Signal and Systems</li>
+        </ul>
+    </div>
+
+    <div class="section-title">Research Interests</div>
+    <div class="entry">
+        <ul>
+            <li><strong>Decentralized Swarm Autonomy:</strong> Multi-agent control systems, consensus mechanisms, and resilient distributed flocking under complex communication environments.</li>
+            <li><strong>Hardware-Software Co-Design:</strong> Designing customized ASIC/FPGA hardware accelerators for real-time optimal control loops to achieve micro-second level latency.</li>
+            <li><strong>Algorithmic Optimization:</strong> Convex optimization, Model Predictive Control (MPC), and adaptive filtering operating under stringent physical resource constraints.</li>
+        </ul>
+    </div>
+
+    <div class="section-title">Research Experience (Prospective)</div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Information-Driven Control Lab (IDCL), Handong Global University</div>
+            <div class="entry-date">Nov. 2026 (Prospective Admission)</div>
+        </div>
+        <div class="entry-subtitle">Undergraduate Research Assistant (Advisor: Prof. Wonsang Ra)</div>
+        <ul>
+            <li>[Placeholder for prospective research tasks upon military discharge] Expected to pioneer hardware-accelerated state estimation and intelligent control for multi-agent UAV platforms.</li>
+            <li>Targeting publication of a 1st-author SCIE journal paper during the undergraduate program.</li>
+        </ul>
+    </div>
+
+    <div class="section-title">Academic & Leadership Experience</div>
+    
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Undergraduate Teaching Assistant (TA)</div>
+            <div class="entry-date">Mar. 2024 – Dec. 2024</div>
+        </div>
+        <div class="entry-subtitle">Department of Mechanical and Control Engineering, Handong Global University</div>
+        <ul>
+            <li><strong>Calculus 3 & Calculus 2 TA</strong> (Fall 2024): Conducted recitation sessions and graded examinations for advanced engineering calculus students.</li>
+            <li><strong>Calculus 2 TA</strong> (Spring 2024): Led weekly problem-solving tutorials and provided academic support for freshmen.</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Student Team Leader (Under Prof. Sang-San Lee)</div>
+            <div class="entry-date">Mar. 2024 – Jun. 2024</div>
+        </div>
+        <div class="entry-subtitle">Handong Global University</div>
+        <ul>
+            <li>Served as a team leader for a designated student group under Prof. Sang-San Lee's guidance, managing project workflows and fostering academic collaboration for one semester.</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Graphic Designer</div>
+            <div class="entry-date">Sep. 2023 – Jun. 2024</div>
+        </div>
+        <div class="entry-subtitle">MK (Missionary Kid) Fellowship Community</div>
+        <ul>
+            <li>Managed visual branding, promotional media design, and community outreach assets for the MK community over a one-year period.</li>
+        </ul>
+    </div>
+
+    <div class="section-title">Selected Projects</div>
+    
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Campus Cafeteria Review & Personalized Academic Recommendation Platform</div>
+            <div class="entry-date">Fall 2023</div>
+        </div>
+        <div class="entry-subtitle">First-Year Software Engineering Project</div>
+        <ul>
+            <li>Engineered a full-stack web application integrating a campus cafeteria review aggregation service with a personalized academic society and student club recommendation algorithm.</li>
+            <li>Awarded the <strong>1st Place Gold Medal</strong> at the Handong Undergraduate Software Engineering Competition for exceptional architectural efficiency and user-centric logic.</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">DC/BLDC Motor Dynamic Modeling & Simulation</div>
+            <div class="entry-date">Spring 2024</div>
+        </div>
+        <div class="entry-subtitle">Coursework Project in Control Systems</div>
+        <ul>
+            <li>Constructed high-fidelity mathematical models and dynamic state-space representations for electrical motor drives to evaluate transient responses.</li>
+            <li>Simulated feedback control loops under variable torque loads using MATLAB/Simulink, verifying controller robustness against physical disturbances.</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">[Sample Future Research Project Title]</div>
+            <div class="entry-date">Expected 2027</div>
+        </div>
+        <div class="entry-subtitle">Placeholder for Future Academic Ventures</div>
+        <ul>
+            <li>(Example Entry) Formulated a localized path planning framework utilizing decentralized optimization matrices to evaluate hardware constraints.</li>
+        </ul>
+    </div>
+
+    <div class="section-title">Publications (Sample Entry)</div>
+    <div class="entry">
+        <ul>
+            <li><strong>Kim, T.</strong>, Ra, W., "Decentralized Swarm Consensus Over Low-Latency FPGA Architectures," <em>(In Preparation / Sample Placeholder for Future SCIE Submission)</em>.</li>
+        </ul>
+    </div>
+
+    <div class="section-title">Technical Skills</div>
+    <div class="skills-table">
+        <div class="skills-row">
+            <div class="skills-label">Core Languages:</div>
+            <div class="skills-value">C, C++ (Embedded C++ paradigms), Python, Verilog HDL</div>
+        </div>
+        <div class="skills-row">
+            <div class="skills-label">Tools & Frameworks:</div>
+            <div class="skills-value">MATLAB, Simulink, ANSYS, Vivado RTL Simulator, ROS2, RTOS, Git</div>
+        </div>
+        <div class="skills-row">
+            <div class="skills-label">IC Design Suite:</div>
+            <div class="skills-value">Cadence Virtuoso, Calibre (Standard cell development and analog/mixed-signal validation)</div>
+        </div>
+    </div>
+
+    <div class="section-title">Honors, Awards & Scholarships</div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Academic Top Scholar Award (Ranked 1st in Department)</div>
+            <div class="entry-date">Handong Global University</div>
+        </div>
+    </div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">1st Place Gold Medal, Undergraduate Software Engineering Competition</div>
+            <div class="entry-date">2023</div>
+        </div>
+    </div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Taesung Academic Fellowship (Taesung Scholarship)</div>
+            <div class="entry-date">Sep. 2023 – Dec. 2024 (4 Semesters)</div>
+        </div>
+    </div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">University Academic Excellence Scholarship</div>
+            <div class="entry-date">Sep. 2023 – Dec. 2024 (4 Semesters)</div>
+        </div>
+    </div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Next-Generation Leader Scholarship</div>
+            <div class="entry-date">Spring 2023</div>
+        </div>
+    </div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Pohang South Presbytery Academic Scholarship</div>
+            <div class="entry-date">Spring 2024</div>
+        </div>
+    </div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Paula Jeong In-Sook Memorial Scholarship</div>
+            <div class="entry-date">Fall 2024</div>
+        </div>
+    </div>
+
+    <div class="section-title">Military Service</div>
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">Active Duty Service, Republic of Korea Army</div>
+            <div class="entry-date">Apr. 2025 – Oct. 2026 (Expected Discharge)</div>
+        </div>
+        <ul>
+            <li>Fulfilling mandatory military service obligations; developing disciplined leadership, operational management, and structural execution capabilities.</li>
+        </ul>
+    </div>
+
+    <div class="section-title">Standardized Test Scores</div>
+    <div class="entry">
+        <ul>
+            <li><strong>TOEFL iBT:</strong> 100 / 120</li>
+        </ul>
+    </div>
+
+</body>
+</html>

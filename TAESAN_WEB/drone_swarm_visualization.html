@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interstellar Swarm Visualization</title>
+<style>
+body { margin: 0; overflow: hidden; background: #010104; }
+canvas { display: block; }
+#info {
+  position: fixed;
+  top: 15px; left: 15px;
+  color: rgba(200, 220, 255, 0.8);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  letter-spacing: 2px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px 15px;
+  border: 1px solid rgba(0, 180, 255, 0.3);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 180, 255, 0.1);
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div id="info">AUTONOMOUS SPACECRAFT SWARM :: ORBITAL MODE</div>
+<canvas id="c"></canvas>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+ canvas.width = window.innerWidth;
+ canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+// 별(Stars) 생성
+const stars = [];
+for(let i=0; i<250; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 1.5,
+        twinkleSpeed: 0.02 + Math.random() * 0.03,
+        phase: Math.random() * Math.PI * 2
+    });
+}
+
+const N = 150; // 우주선 개수 증가
+const drones = [];
+
+for(let i=0; i<N; i++){
+ drones.push({
+   x: Math.random() * canvas.width,
+   y: Math.random() * canvas.height,
+   vx: 0,
+   vy: 0,
+   phase: i / N * Math.PI * 2,
+   orbitOffset: Math.random() * 40 - 20 // 각 우주선마다 궤도 미세 조정
+ });
+}
+
+let t = 0;
+
+// 블랙홀/특이점을 맴도는 듯한 타겟 포메이션
+function targetFormation(d, i, time){
+ // 중심점이 천천히 우주를 떠다님
+ const cx = canvas.width/2 + Math.sin(time*0.001) * 150;
+ const cy = canvas.height/2 + Math.cos(time*0.0013) * 100;
+
+ // 시간이 지남에 따라 수축/팽창하는 궤도 반경
+ const radius = 220 + 80 * Math.sin(time*0.005) + d.orbitOffset;
+ const theta = (i/N) * Math.PI * 2 + time * 0.002;
+
+ return {
+   x: cx + radius * Math.cos(theta),
+   y: cy + radius * Math.sin(theta) * 0.7 // 약간 타원형 궤도
+ };
+}
+
+function drawSpacecraft(x, y, angle, speed){
+ ctx.save();
+ ctx.translate(x, y);
+ ctx.rotate(angle);
+
+ // 엔진 추진기 불꽃 (속도에 따라 길어짐)
+ ctx.beginPath();
+ ctx.moveTo(-4, 0);
+ ctx.lineTo(-12 - speed * 2.5, 0); 
+ ctx.strokeStyle = "rgba(0, 200, 255, 0.8)"; // 인터스텔라 느낌의 푸른 광선
+ ctx.lineWidth = 2.5;
+ ctx.lineCap = "round";
+ ctx.stroke();
+
+ // 우주선 본체 (날렵한 삼각형 형상)
+ ctx.beginPath();
+ ctx.moveTo(10, 0);    // 기수 (선두)
+ ctx.lineTo(-5, 4);    // 좌측 날개
+ ctx.lineTo(-2, 0);    // 엔진부 (후방 안쪽)
+ ctx.lineTo(-5, -4);   // 우측 날개
+ ctx.closePath();
+
+ ctx.fillStyle = "#e6edf2"; // 창백한 은백색
+ ctx.fill();
+ 
+ // 기체 외곽선 은은한 빛
+ ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+ ctx.lineWidth = 0.5;
+ ctx.stroke();
+
+ ctx.restore();
+}
+
+function animate(){
+ t++;
+
+ // 우주 배경 잔상 효과 (짙은 네이비 블랙)
+ ctx.fillStyle = "rgba(2, 2, 8, 0.25)";
+ ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+ // 별빛 그리기
+ stars.forEach(star => {
+     const brightness = (Math.sin(t * star.twinkleSpeed + star.phase) + 1) / 2;
+     ctx.fillStyle = `rgba(200, 220, 255, ${brightness * 0.8})`;
+     ctx.beginPath();
+     ctx.arc(star.x, star.y, star.size, 0, Math.PI*2);
+     ctx.fill();
+ });
+
+ for(let i=0; i<N; i++){
+   const d = drones[i];
+   const target = targetFormation(d, i, t);
+
+   // 중력에 이끌리는 듯한 부드러운 가속
+   const ax = (target.x - d.x) * 0.0015;
+   const ay = (target.y - d.y) * 0.0015;
+
+   d.vx = (d.vx + ax) * 0.985; // 관성
+   d.vy = (d.vy + ay) * 0.985;
+
+   d.x += d.vx;
+   d.y += d.vy;
+
+   const speed = Math.hypot(d.vx, d.vy);
+   const angle = Math.atan2(d.vy, d.vx);
+
+   // 인접한 우주선 간의 통신/에너지 링크 (군집 지능 시각화)
+   const nextDrone = drones[(i+1)%N];
+   const dist = Math.hypot(d.x - nextDrone.x, d.y - nextDrone.y);
+   
+   if(dist < 80) {
+     ctx.beginPath();
+     ctx.moveTo(d.x, d.y);
+     ctx.lineTo(nextDrone.x, nextDrone.y);
+     // 인터스텔라 시계 초침이나 가르강튀아 빛무리 같은 앰버(Amber)/골드 색상
+     ctx.strokeStyle = `rgba(255, 180, 50, ${0.3 - (dist/80)*0.3})`; 
+     ctx.lineWidth = 1;
+     ctx.stroke();
+   }
+
+   // 우주선 렌더링
+   drawSpacecraft(d.x, d.y, angle, speed);
+ }
+
+ requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+</body>
+</html>
